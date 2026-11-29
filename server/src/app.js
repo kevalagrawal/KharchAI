@@ -42,6 +42,15 @@ export function createApp() {
   app.use(express.json({ limit: '100kb' }));
   if (!config.isTest) app.use(requestLogger);
 
+  // Friendly response for the bare root URL (e.g. the Vercel deployment link).
+  app.get('/', (_req, res) => {
+    res.json({
+      success: true,
+      message: 'KharchAI API is running. All endpoints live under /api (try /api/health).',
+      data: { health: '/api/health' },
+    });
+  });
+
   app.use('/api', apiLimiter, apiRoutes);
 
   app.use(notFound);

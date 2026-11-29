@@ -17,6 +17,12 @@ describe('Vercel deployment', () => {
     expect(res.body.data.status).toBe('ok');
   });
 
+  it('answers the bare root URL instead of failing', async () => {
+    const res = await request(handler).get('/');
+    expect(res.status).toBe(200);
+    expect(res.body.message).toMatch(/API is running/);
+  });
+
   it('allows the production and preview client origins only', async () => {
     expect(isAllowedOrigin('https://kharchai.vercel.app')).toBe(true);
     expect(isAllowedOrigin('https://kharchai-git-main-keval.vercel.app')).toBe(true);
