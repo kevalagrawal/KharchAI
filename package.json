@@ -1,0 +1,8 @@
+{
+  "name": "kharchai",
+  "private": true,
+  "description": "KharchAI: Smart Expense Tracker (client + server)",
+  "scripts": {
+    "verify": "node scripts/verify.mjs"
+  }
+}

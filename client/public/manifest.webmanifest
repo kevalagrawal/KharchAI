@@ -1,0 +1,19 @@
+{
+  "name": "KharchAI - Smart Expense Tracker",
+  "short_name": "KharchAI",
+  "description": "Track income and expenses, set budgets and get AI money-saving tips.",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f4f3",
+  "theme_color": "#f2f4f3",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
