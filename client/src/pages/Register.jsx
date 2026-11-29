@@ -7,6 +7,7 @@ import { Spinner } from '../components/common/LoadingSkeleton';
 import { FieldError } from '../components/common/PageHeader';
 import PasswordInput, { emailRules, passwordRules } from '../components/common/PasswordInput';
 import { useAuth } from '../hooks/useAuth';
+import { hasDemo } from '../utils/demo';
 
 export default function Register() {
   const { signUp } = useAuth();
@@ -120,6 +121,15 @@ export default function Register() {
           Sign in
         </Link>
       </p>
+      {hasDemo && (
+        <p className="mt-3 rounded-xl bg-brand-50/70 px-3 py-2.5 text-center text-[13px] text-brand-900">
+          Just evaluating?{' '}
+          <Link to="/login" className="font-semibold underline-offset-2 hover:underline">
+            Sign in with the demo account
+          </Link>{' '}
+          instead.
+        </p>
+      )}
     </div>
   );
 }

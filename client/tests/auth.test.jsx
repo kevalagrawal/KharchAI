@@ -129,6 +129,32 @@ describe('login', () => {
   });
 });
 
+describe('demo account on the login page', () => {
+  it('is hidden when no demo account is configured', () => {
+    renderRoutes('/login');
+    expect(screen.queryByRole('button', { name: 'Use demo account' })).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Email')).toHaveValue('');
+  });
+
+  it('pre-fills the form and signs in with one click when configured', async () => {
+    vi.stubEnv('VITE_DEMO_EMAIL', 'demo@example.com');
+    vi.stubEnv('VITE_DEMO_PASSWORD', 'demo1234x');
+    vi.resetModules();
+    const { default: DemoLogin } = await import('../src/pages/Login');
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter>
+        <DemoLogin />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText('demo@example.com')).toBeInTheDocument();
+    expect(screen.getByLabelText('Email')).toHaveValue('demo@example.com');
+    await user.click(screen.getByRole('button', { name: 'Use demo account' }));
+    await waitFor(() => expect(authState.current.signIn).toHaveBeenCalledWith('demo@example.com', 'demo1234x'));
+    vi.unstubAllEnvs();
+  });
+});
+
 describe('registration', () => {
   it('enforces password rules and matching confirmation', async () => {
     const user = userEvent.setup();

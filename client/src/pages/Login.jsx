@@ -6,6 +6,8 @@ import { Spinner } from '../components/common/LoadingSkeleton';
 import { FieldError } from '../components/common/PageHeader';
 import PasswordInput, { emailRules } from '../components/common/PasswordInput';
 import { useAuth } from '../hooks/useAuth';
+import { DEMO, hasDemo } from '../utils/demo';
+
 
 export default function Login() {
   const { signIn } = useAuth();
@@ -15,8 +17,15 @@ export default function Login() {
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors, isSubmitting },
-  } = useForm({ defaultValues: { email: '', password: '' } });
+  } = useForm({ defaultValues: { email: DEMO.email, password: DEMO.password } });
+
+  function signInWithDemo() {
+    setValue('email', DEMO.email, { shouldValidate: true });
+    setValue('password', DEMO.password, { shouldValidate: true });
+    handleSubmit(onSubmit)();
+  }
 
   async function onSubmit({ email, password }) {
     setAuthError('');
@@ -39,6 +48,26 @@ export default function Login() {
     <div>
       <h1 className="text-2xl font-semibold tracking-tight">Sign in</h1>
       <p className="mt-1.5 text-sm text-slate-500">Welcome back. Enter your details to continue.</p>
+
+      {hasDemo && (
+        <div className="mt-6 rounded-2xl border border-brand-100 bg-brand-50/70 p-4">
+          <p className="text-sm font-semibold text-brand-900">Evaluating KharchAI? Use the demo account</p>
+          <dl className="mt-2 space-y-1 text-[13px] text-slate-700">
+            <div className="flex gap-2">
+              <dt className="w-16 text-slate-500">Email</dt>
+              <dd className="min-w-0 truncate font-medium">{DEMO.email}</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="w-16 text-slate-500">Password</dt>
+              <dd className="font-medium">{DEMO.password}</dd>
+            </div>
+          </dl>
+          <button type="button" onClick={signInWithDemo} disabled={isSubmitting} className="btn-primary mt-3 w-full rounded-full">
+            {isSubmitting ? <Spinner /> : null}
+            Use demo account
+          </button>
+        </div>
+      )}
 
       <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-4" noValidate>
         {authError && (

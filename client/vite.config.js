@@ -23,5 +23,7 @@ export default defineConfig({
     css: false,
     // UI tests simulate real typing/clicks; allow headroom on a busy machine.
     testTimeout: 15_000,
+    // Tests must not pick up a local demo account from .env
+    env: { VITE_DEMO_EMAIL: '', VITE_DEMO_PASSWORD: '' },
   },
 });
